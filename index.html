@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaSync - Pharmacy Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container glass-panel">
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-staff-snake"></i>
+                <h2>PharmaSync</h2>
+            </div>
+            <nav>
+                <div class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-target="inventory">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Inventory</span>
+                </div>
+                <div class="nav-item" data-target="pos">
+                    <i class="fa-solid fa-cash-register"></i>
+                    <span>Point of Sale</span>
+                </div>
+            </nav>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=0D8ABC&color=fff" alt="User">
+                <div class="user-info">
+                    <p class="name">Admin User</p>
+                    <p class="role">Pharmacist</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- DASHBOARD VIEW -->
+            <section id="dashboard" class="view active-view">
+                <header class="view-header">
+                    <h1>Dashboard</h1>
+                    <p class="date-widget"></p>
+                </header>
+                
+                <div class="stats-grid">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon emerald"><i class="fa-solid fa-pills"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Medicines</h3>
+                            <p id="stat-total-medicines">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="stat-info">
+                            <h3>Low Stock Alerts</h3>
+                            <p id="stat-low-stock">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon teal"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Sales</h3>
+                            <p id="stat-total-sales">₹0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-tables">
+                    <div class="table-container glass-panel">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Sales</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-sales-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <h3><i class="fa-solid fa-bell"></i> Top Low Stock</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Medicine</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="low-stock-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INVENTORY VIEW -->
+            <section id="inventory" class="view">
+                <header class="view-header">
+                    <div>
+                        <h1>Inventory Management</h1>
+                        <p>Manage your medicines and stock levels.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-add-medicine"><i class="fa-solid fa-plus"></i> Add Medicine</button>
+                </header>
+
+                <div class="table-container glass-panel full-height-table">
+                    <div class="table-actions">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="inventory-search" placeholder="Search medicines...">
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>StockLevel</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- POINT OF SALE VIEW -->
+            <section id="pos" class="view">
+                <header class="view-header">
+                    <div>
+                        <h1>Point of Sale</h1>
+                        <p>Process customer orders securely.</p>
+                    </div>
+                </header>
+                
+                <div class="pos-container">
+                    <div class="pos-products glass-panel">
+                        <div class="search-bar pos-search">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="pos-search" placeholder="Search items to add...">
+                        </div>
+                        <div class="product-grid" id="pos-product-grid">
+                        </div>
+                    </div>
+                    <div class="pos-cart glass-panel">
+                        <h3>Current Order</h3>
+                        <div class="cart-items" id="cart-items">
+                        </div>
+                        <div class="cart-summary">
+                            <div class="summary-line">
+                                <span>Subtotal</span>
+                                <span id="cart-subtotal">₹0.00</span>
+                            </div>
+                            <div class="summary-line">
+                                <span>Tax (5%)</span>
+                                <span id="cart-tax">₹0.00</span>
+                            </div>
+                            <div class="summary-line total">
+                                <span>Total</span>
+                                <span id="cart-total">₹0.00</span>
+                            </div>
+                            <button class="btn btn-primary btn-block btn-lg" id="btn-checkout">Checkout <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Form (Hidden by default) -->
+    <div class="modal-overlay" id="medicine-modal">
+        <div class="modal-content glass-panel">
+            <header class="modal-header">
+                <h2 id="modal-title">Add Medicine</h2>
+                <button class="icon-btn close-modal"><i class="fa-solid fa-times"></i></button>
+            </header>
+            <form id="medicine-form">
+                <input type="hidden" id="med-id">
+                <div class="form-group">
+                    <label>SKU</label>
+                    <input type="text" id="med-sku" required placeholder="MED-001">
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="med-name" required placeholder="Amoxicillin 500mg">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="med-category" required>
+                        <option value="Antibiotics">Antibiotics</option>
+                        <option value="Painkillers">Painkillers</option>
+                        <option value="Vitamins">Vitamins</option>
+                        <option value="Syrups">Syrups</option>
+                        <option value="Supplements">Supplements</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" id="med-price" step="0.01" min="0" required placeholder="12.99">
+                    </div>
+                    <div class="form-group">
+                        <label>Stock</label>
+                        <input type="number" id="med-stock" min="0" required placeholder="50">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
